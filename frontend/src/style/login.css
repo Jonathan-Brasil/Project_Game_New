@@ -1,0 +1,321 @@
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.login-section {
+    flex: 1;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.controller-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+
+.login-title {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+.login-form {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+.input-group input::placeholder {
+    color: #666;
+    font-weight: 400;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #8B5CF6;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.login-button {
+    width: 60px;
+    height: 60px;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 1rem auto 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.login-button:hover {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+    transform: translateY(-3px);
+}
+
+.login-button:hover::before {
+    left: 100%;
+}
+
+.login-button:active {
+    transform: translateY(-1px);
+}
+
+.login-footer {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.footer-text {
+    color: #fff;
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+}
+
+.signup-link {
+    color: #8B5CF6;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.signup-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #8B5CF6;
+    transition: width 0.3s ease;
+}
+
+.signup-link:hover {
+    color: #A78BFA;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+.signup-link:hover::after {
+    width: 100%;
+}
+
+.alert-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.alert-modal__content {
+    background: #1c1a2b;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 12px;
+    padding: 2rem;
+    width: min(90%, 420px);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.alert-modal__content h3 {
+    color: #f87171;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.alert-modal__content p {
+    color: #f4f4f5;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+.alert-modal__close {
+    background: #f87171;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alert-modal__close:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(248, 113, 113, 0.35);
+}
+
+.placeholder-section {
+    flex: 1;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.placeholder-x {
+    font-size: 8rem;
+    color: #9ca3af;
+    font-weight: 100;
+    opacity: 0.3;
+    user-select: none;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.1; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .login-section {
+        flex: 2;
+        padding: 1.5rem;
+    }
+    
+    .placeholder-section {
+        flex: 1;
+        min-height: 200px;
+    }
+    
+    .login-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .controller-icon svg {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .placeholder-x {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-section {
+        padding: 1rem;
+    }
+    
+    .login-form {
+        max-width: 280px;
+    }
+    
+    .login-title {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .input-group input {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+.login-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.login-title:hover {
+    animation: glitch 0.5s ease-in-out;
+}
+
+@keyframes glitch {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-2px); }
+    40% { transform: translateX(2px); }
+    60% { transform: translateX(-1px); }
+    80% { transform: translateX(1px); }
+}
